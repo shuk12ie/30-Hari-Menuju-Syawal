@@ -29,7 +29,7 @@
       padding: 10px 12px 30px;
     }
 
-    /* HUD 3 Meter Gaya Kemas */
+    /* HUD 3 Meter */
     .hud {
       width: 100%;
       max-width: 460px;
@@ -117,6 +117,37 @@
       to { transform: scale(1.06); }
     }
 
+    /* Gegaran Alarm & Kesan SFX */
+    .shake-alarm { animation: alarmShake 0.15s infinite; }
+    @keyframes alarmShake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-3px, 2px) rotate(-0.6deg); }
+      50% { transform: translate(3px, -2px) rotate(0.6deg); }
+      75% { transform: translate(-2px, -2px) rotate(-0.4deg); }
+      100% { transform: translate(2px, 2px) rotate(0.4deg); }
+    }
+
+    .sfx-text {
+      position: absolute;
+      top: 22%;
+      right: 8%;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ef4444;
+      -webkit-text-stroke: 2px #0f172a;
+      text-shadow: 4px 4px 0 #fef08a;
+      transform: rotate(10deg);
+      z-index: 25;
+      display: none;
+      animation: sfxPop 0.25s infinite alternate;
+      pointer-events: none;
+    }
+    .sfx-text.active { display: block; }
+    @keyframes sfxPop {
+      from { transform: rotate(10deg) scale(1); }
+      to { transform: rotate(14deg) scale(1.15); }
+    }
+
     /* Lapisan Lighting Dinamik */
     .lighting-layer {
       position: absolute;
@@ -126,6 +157,10 @@
       transition: background 0.6s ease;
     }
 
+    .light-bilik {
+      background: radial-gradient(circle at 20% 70%, rgba(251, 191, 36, 0.35), rgba(30, 58, 138, 0.25) 60%, transparent 80%);
+      animation: pulseLight 2.5s ease-in-out infinite alternate;
+    }
     .light-sahur {
       background: radial-gradient(circle at 55% 15%, rgba(255, 223, 128, 0.42), rgba(255, 190, 80, 0.1) 45%, transparent 70%);
       animation: pulseLight 3.5s ease-in-out infinite alternate;
@@ -148,7 +183,7 @@
       to { opacity: 1; }
     }
 
-    /* Lencana Muka Surat / Masa */
+    /* Lencana Muka Surat */
     .scene-badge {
       position: absolute;
       top: 12px;
@@ -176,7 +211,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       line-height: 1.35;
-      max-width: 72%;
+      max-width: 74%;
       box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.85);
       opacity: 0;
       transform: scale(0.6) translateY(10px);
@@ -199,7 +234,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Kotak Narasi Gaya Komik (Kuning) */
+    /* Kotak Narasi Komik */
     .narration-box {
       position: absolute;
       bottom: 16px;
@@ -224,11 +259,11 @@
       transform: translateY(0);
     }
 
-    /* Overlay Pilihan Gaya Komik (Pop-up) */
+    /* Overlay Pilihan Gaya Komik */
     .comic-choice-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       backdrop-filter: blur(3px);
       display: none;
       flex-direction: column;
@@ -237,8 +272,86 @@
       z-index: 30;
       animation: popOverlay 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-
     .comic-choice-overlay.active { display: flex; }
+
+    /* Overlay KAD DOA INTERAKTIF */
+    .doa-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 35;
+      animation: popOverlay 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .doa-overlay.active { display: flex; }
+
+    .doa-card {
+      width: 100%;
+      background: linear-gradient(145deg, #064e3b, #022c22);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.35), 5px 5px 0 var(--ink);
+    }
+
+    .doa-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .doa-arab {
+      font-size: 1.35rem;
+      line-height: 1.8;
+      color: #fef3c7;
+      font-weight: 700;
+      margin-bottom: 10px;
+      direction: rtl;
+    }
+
+    .doa-rumi {
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .doa-maksud {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .doa-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .doa-btn:hover { transform: scale(1.03); }
+    .doa-btn:active { transform: scale(0.97); }
 
     @keyframes popOverlay {
       from { opacity: 0; transform: scale(0.9); }
@@ -274,19 +387,13 @@
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
     }
-
     .comic-btn:hover {
       background: #fef3c7;
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0 var(--ink);
     }
 
-    .comic-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-
-    /* Bar Kawalan Bawah (Butang Muka Surat Seterusnya) */
+    /* Bar Kawalan Bawah */
     .controls {
       width: 100%;
       max-width: 460px;
@@ -316,7 +423,6 @@
       display: none;
       animation: bounceBtn 1.2s infinite;
     }
-
     .next-page-btn.show { display: inline-block; }
 
     @keyframes bounceBtn {
@@ -324,7 +430,7 @@
       50% { transform: translateY(-3px); }
     }
 
-    /* Toast Perubahan Meter */
+    /* Toast Notifikasi */
     .toast {
       position: fixed;
       top: 18px;
@@ -343,46 +449,6 @@
       white-space: nowrap;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* Gegaran Skrin Ketika Alarm Berbunyi */
-.shake-alarm {
-  animation: alarmShake 0.15s infinite;
-}
-@keyframes alarmShake {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(-3px, 2px) rotate(-0.6deg); }
-  50% { transform: translate(3px, -2px) rotate(0.6deg); }
-  75% { transform: translate(-2px, -2px) rotate(-0.4deg); }
-  100% { transform: translate(2px, 2px) rotate(0.4deg); }
-}
-
-/* Kesan Bunyi Komik (SFX) */
-.sfx-text {
-  position: absolute;
-  top: 22%;
-  right: 8%;
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: #ef4444;
-  -webkit-text-stroke: 2px #0f172a;
-  text-shadow: 4px 4px 0 #fef08a;
-  transform: rotate(10deg);
-  z-index: 25;
-  display: none;
-  animation: sfxPop 0.25s infinite alternate;
-  pointer-events: none;
-}
-.sfx-text.active { display: block; }
-@keyframes sfxPop {
-  from { transform: rotate(10deg) scale(1); }
-  to { transform: rotate(14deg) scale(1.15); }
-}
-
-/* Lighting Bilik Subuh (Biru Gelap + Lampu Tidur) */
-.light-bilik {
-  background: radial-gradient(circle at 20% 70%, rgba(251, 191, 36, 0.35), rgba(30, 58, 138, 0.25) 60%, transparent 80%);
-  animation: pulseLight 2.5s ease-in-out infinite alternate;
-}
   </style>
 </head>
 <body>
@@ -391,7 +457,7 @@
   <div class="hud">
     <div class="hud-top">
       <span>🌙 30 Hari Menuju Syawal</span>
-      <span id="page-indicator">Muka 1 / 4</span>
+      <span id="page-indicator">Muka 1 / 5</span>
     </div>
     <div class="meters">
       <div class="meter-box">
@@ -411,9 +477,9 @@
 
   <!-- Pentas Komik Interaktif -->
   <div class="comic-stage" id="stage" onclick="handleStageTap()">
-    <img id="comic-img" src="panel1.jpg" alt="Panel Komik" class="comic-bg" />
-    <div id="lighting" class="lighting-layer light-sahur"></div>
-    <div id="scene-badge" class="scene-badge">5:15 PAGI • SAHUR PERTAMA</div>
+    <img id="comic-img" src="panel0.jpg" alt="Panel Komik" class="comic-bg" />
+    <div id="lighting" class="lighting-layer light-bilik"></div>
+    <div id="scene-badge" class="scene-badge">5:15 PAGI • BILIK TIDUR</div>
     <div id="sfx-alarm" class="sfx-text">KRINGGG!! ⏰</div>
 
     <!-- Bekas Belon Dialog & Narasi -->
@@ -425,11 +491,22 @@
       <div id="choice-title" class="choice-header">⚡ PILIHAN AMIR!</div>
       <div id="choice-buttons"></div>
     </div>
+
+    <!-- Overlay KAD DOA INTERAKTIF -->
+    <div id="doa-overlay" class="doa-overlay" onclick="event.stopPropagation()">
+      <div class="doa-card">
+        <div id="doa-title" class="doa-tag">🤲 KAD DOA</div>
+        <div id="doa-arab" class="doa-arab"></div>
+        <div id="doa-rumi" class="doa-rumi"></div>
+        <div id="doa-maksud" class="doa-maksud"></div>
+        <button class="doa-btn" onclick="completeDoa()">🤲 Baca & Aamiin (+5 Ikhlas)</button>
+      </div>
+    </div>
   </div>
 
   <!-- Bar Kawalan Bawah -->
   <div class="controls">
-    <div class="tap-status" id="tap-status">👆 Tap komik untuk dialog</div>
+    <div class="tap-status" id="tap-status">👆 Tap komik untuk mula</div>
     <button class="next-page-btn" id="next-btn" onclick="nextPage()">Muka Surat Seterusnya ➡️</button>
   </div>
 
@@ -438,7 +515,7 @@
   <script>
     const stats = { sabar: 50, ikhlas: 50, ukhuwah: 50 };
 
-    // Data Muka Surat Komik (Episod 1)
+    // Data 5 Muka Surat Episod 1 (Lengkap dengan Alarm & Kad Doa)
     const pages = [
       {
         img: 'panel0.jpg',
@@ -446,19 +523,33 @@
         badge: '5:15 PAGI • BILIK TIDUR',
         hasAlarm: true,
         dialogues: [
-          { speaker: 'Amir', text: 'ALLAHUAKBAR!! Dah pukul 5:15 pagi! Dah lewat nak sahur ni!', style: 'top: 16%; left: 5%;' },
-          { speaker: 'Narasi', text: 'Amir terus bingkas bangun dan berlari keluar bilik menuju ke ruang makan!', style: 'bottom: 18%; left: 8%; background: #fef08a;' }
+          { speaker: 'Amir', text: 'ALLAHUAKBAR!! Dah pukul 5:15 pagi! Dah lewat nak sahur ni!', style: 'top: 15%; left: 5%;' },
+          { speaker: 'Amir', text: 'Fuh... tenangkan diri dulu, baca doa bangun tidur sebelum keluar bilik.', style: 'bottom: 18%; left: 6%;' }
         ],
+        doa: {
+          title: '🌅 DOA BANGUN TIDUR',
+          arab: 'اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ',
+          rumi: 'Alhamdulillahillazi ahyana ba’da ma amatana wa ilaihin-nusyur.',
+          maksud: '"Segala puji bagi Allah yang telah menghidupkan kami sesudah mati (tidur) dan kepada-Nya kami dikembalikan."',
+          outcome: 'Alhamdulillah! Amir bingkas bangun dengan tenang menuju ke ruang makan.'
+        },
         choice: null
       },
       {
         img: 'panel1.jpg',
         light: 'light-sahur',
-        badge: '5:15 PAGI • SAHUR PERTAMA',
+        badge: '5:20 PAGI • SAHUR PERTAMA',
         dialogues: [
-          { speaker: 'Amir', text: 'Allahu! Dah 5:15 pagi! Hampir terlepas sahur pertama...', style: 'top: 26%; left: 5%;' },
-          { speaker: 'Hana', text: 'Sabar bang, air kosong dengan kurma dah siap atas meja. Sempat lagi ni.', style: 'top: 12%; right: 5%;' }
+          { speaker: 'Hana', text: 'Sabar bang, air kosong dengan kurma dah siap atas meja. Sempat lagi ni.', style: 'top: 12%; right: 5%;' },
+          { speaker: 'Amir', text: 'Terima kasih sayang. Jom kita baca niat puasa sama-sama sebelum imsak!', style: 'top: 30%; left: 5%;' }
         ],
+        doa: {
+          title: '🌙 NIAT PUASA RAMADHAN',
+          arab: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلّٰهِ تَعَالَى',
+          rumi: 'Nawaitu sauma ghadin ‘an ada’i fardhi syahri ramadhana hazihis-sanati lillahi ta’ala.',
+          maksud: '"Sahaja aku berpuasa esok hari bagi menunaikan fardu bulan Ramadhan tahun ini kerana Allah Taala."',
+          outcome: 'Selesai sahur pertama! Alhamdulillah, semangat Ramadhan bermula.'
+        },
         choice: null
       },
       {
@@ -523,9 +614,16 @@
         light: 'light-maghrib',
         badge: '7:20 MALAM • AZAN MAGHRIB',
         dialogues: [
-          { speaker: 'Hana', text: 'Alhamdulillah, selesai hari pertama kita. Macam mana hari ni, bang?', style: 'top: 14%; right: 5%;' },
-          { speaker: 'Amir', text: 'Baru sedar... puasa ni sebenarnya melatih hati, bukan perut semata-mata.', style: 'top: 34%; left: 5%;' }
+          { speaker: 'Hana', text: 'Alhamdulillah, dah masuk waktu Maghrib bang. Macam mana puasa hari pertama?', style: 'top: 14%; right: 5%;' },
+          { speaker: 'Amir', text: 'Baru sedar... puasa ni sebenarnya melatih hati, bukan perut semata-mata. Jom baca doa berbuka.', style: 'top: 32%; left: 5%;' }
         ],
+        doa: {
+          title: '🌅 DOA BERBUKA PUASA',
+          arab: 'اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ',
+          rumi: 'Allahumma laka sumtu wa bika amantu wa ‘ala rizqika aftartu birahmatika ya arhamar-rahimin.',
+          maksud: '"Ya Allah, kerana-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu wahai Tuhan Yang Maha Pengasih."',
+          outcome: '✨ Tamat Hari 1 Ramadhan! Alhamdulillah atas segala nikmat hari ini.'
+        },
         choice: null,
         isEnding: true
       }
@@ -535,6 +633,64 @@
     let dialogIndex = 0;
     let isTyping = false;
     let pageCompleted = false;
+    let audioCtx = null;
+    let alarmInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playAlarmSound() {
+      initAudio();
+      stopAlarmSound();
+      document.getElementById('stage').classList.add('shake-alarm');
+      document.getElementById('sfx-alarm').classList.add('active');
+
+      const beep = () => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1100, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(1400, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.16);
+      };
+
+      beep();
+      alarmInterval = setInterval(beep, 220);
+    }
+
+    function stopAlarmSound() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+      document.getElementById('stage').classList.remove('shake-alarm');
+      document.getElementById('sfx-alarm').classList.remove('active');
+    }
+
+    // Bunyi Chime Lembut Bila Selesai Baca Doa
+    function playDoaChime() {
+      initAudio();
+      const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 (Harmoni Tenang)
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.12 + 0.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.12);
+        osc.stop(audioCtx.currentTime + idx * 0.12 + 0.6);
+      });
+    }
 
     function updateHUD() {
       ['sabar', 'ikhlas', 'ukhuwah'].forEach(k => {
@@ -556,6 +712,7 @@
     }
 
     function loadPage(index) {
+      stopAlarmSound();
       currentPage = index;
       dialogIndex = 0;
       pageCompleted = false;
@@ -572,24 +729,22 @@
       narBox.textContent = '';
 
       document.getElementById('choice-overlay').classList.remove('active');
+      document.getElementById('doa-overlay').classList.remove('active');
       document.getElementById('next-btn').classList.remove('show');
-      document.getElementById('tap-status').textContent = '👆 Tap komik untuk dialog';
+      document.getElementById('tap-status').textContent = page.hasAlarm ? '⏰ Tap komik untuk bangun!' : '👆 Tap komik untuk dialog';
     }
 
     function handleStageTap() {
-
-      // Tambah di bahagian paling atas dalam fungsi handleStageTap():
-      if (pages[currentPage].hasAlarm && dialogIndex === 0 && !alarmInterval) {
-        playAlarmSound();
-        setTimeout(() => {
-        stopAlarmSound();
-        }, 1500);
-      }
       if (isTyping || pageCompleted) return;
 
       const page = pages[currentPage];
 
-      // Papar dialog satu per satu dengan kesan menaip
+      // Mainkan bunyi alarm pada tap pertama Muka 1
+      if (page.hasAlarm && dialogIndex === 0 && !alarmInterval) {
+        playAlarmSound();
+        setTimeout(() => stopAlarmSound(), 1400);
+      }
+
       if (dialogIndex < page.dialogues.length) {
         const d = page.dialogues[dialogIndex];
         const bubble = document.createElement('div');
@@ -611,20 +766,45 @@
             isTyping = false;
             dialogIndex++;
 
-            // Jika semua dialog dah habis pada muka surat ini
             if (dialogIndex === page.dialogues.length) {
-              if (page.choice) {
+              if (page.doa) {
+                document.getElementById('tap-status').textContent = '🤲 Tap lagi untuk buka Kad Doa!';
+              } else if (page.choice) {
                 document.getElementById('tap-status').textContent = '⚡ Tap lagi untuk buat pilihan!';
               } else {
                 finishPage();
               }
             }
           }
-        }, 25);
+        }, 24);
+      } else if (page.doa) {
+        showDoa(page.doa);
       } else if (page.choice) {
-        // Buka Overlay Pilihan Gaya Komik
         showChoices(page.choice);
       }
+    }
+
+    function showDoa(doaData) {
+      document.getElementById('doa-title').textContent = doaData.title;
+      document.getElementById('doa-arab').textContent = doaData.arab;
+      document.getElementById('doa-rumi').textContent = doaData.rumi;
+      document.getElementById('doa-maksud').textContent = doaData.maksud;
+      document.getElementById('doa-overlay').classList.add('active');
+    }
+
+    function completeDoa() {
+      document.getElementById('doa-overlay').classList.remove('active');
+      playDoaChime();
+
+      stats.ikhlas += 5;
+      updateHUD();
+      showToast({ ikhlas: 5 });
+
+      const narBox = document.getElementById('narration-box');
+      narBox.textContent = `🤲 ${pages[currentPage].doa.outcome}`;
+      narBox.classList.add('show');
+
+      finishPage();
     }
 
     function showChoices(choiceData) {
@@ -680,46 +860,7 @@
       }
     }
 
-    // Mula Muka Surat 1
     updateHUD();
-    let audioCtx = null;
-let alarmInterval = null;
-
-function playAlarmSound() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-
-  stopAlarmSound();
-  document.getElementById('stage').classList.add('shake-alarm');
-  document.getElementById('sfx-alarm').classList.add('active');
-
-  // Bunyi loceng berdering kuat (bip laju berulang)
-  const beep = () => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'square'; // Nada tajam seperti jam loceng
-    osc.frequency.setValueAtTime(1100, audioCtx.currentTime);
-    osc.frequency.setValueAtTime(1400, audioCtx.currentTime + 0.08);
-    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.16);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.16);
-  };
-
-  beep();
-  alarmInterval = setInterval(beep, 220);
-}
-
-function stopAlarmSound() {
-  if (alarmInterval) {
-    clearInterval(alarmInterval);
-    alarmInterval = null;
-  }
-  document.getElementById('stage').classList.remove('shake-alarm');
-  document.getElementById('sfx-alarm').classList.remove('active');
-}
     loadPage(0);
   </script>
 </body>
