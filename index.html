@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>30 Hari Menuju Syawal - Komik Interaktif</title>
   <style>
+    @font-face {
+    font-family: 'Uthmani';
+    src: url('uthmani.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    }
+    
     :root {
       --bg: #0b1120;
       --card: #1e293b;
@@ -313,11 +321,12 @@
     }
 
     .doa-arab {
-      font-size: 1.35rem;
-      line-height: 1.8;
+      font-family: 'Uthmani', serif;
+      font-size: 1.75rem;
+      line-height: 2.1;
       color: #fef3c7;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-weight: normal; /* Font Uthmani lebih cantik & tajam tanpa bold */
+      margin-bottom: 12px;
       direction: rtl;
     }
 
