@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 Hari Menuju Syawal - Episod 1</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+      --pink: #f472b6;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Top HUD (3 Meter) */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .meter-item {
+      background: var(--card);
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 6px;
+      background: #0f172a;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    #bar-sabar { background: var(--blue); }
+    #bar-ikhlas { background: var(--accent); }
+    #bar-ukhuwah { background: var(--pink); }
+
+    /* Container Webtoon Menegak */
+    .webtoon-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .ep-banner {
+      text-align: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      border-radius: 16px;
+      border: 1px solid #047857;
+      margin-bottom: 24px;
+    }
+
+    .ep-banner span {
+      display: inline-block;
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .ep-banner h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .ep-banner p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Panel Komik */
+    .scene {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .scene.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Gantikan .panel-art ini dengan tag <img> bila gambar AI siap */
+    .panel-art {
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .art-sahur { background: linear-gradient(180deg, #1e1b4b, #312e81); }
+    .art-pejabat { background: linear-gradient(180deg, #1e293b, #334155); }
+    .art-bazar { background: linear-gradient(180deg, #7c2d12, #9a3412); }
+    .art-maghrib { background: linear-gradient(180deg, #064e3b, #065f46); }
+
+    .art-emoji { font-size: 3.5rem; margin-bottom: 8px; }
+    .art-caption {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.75);
+      background: rgba(0,0,0,0.35);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .panel-dialogue {
+      padding: 16px;
+    }
+
+    .speaker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .narration {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Kotak Pilihan */
+    .choice-box {
+      background: #172033;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 24px 0;
+    }
+
+    .choice-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #243247;
+      transform: translateX(4px);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Hasil Pilihan & Statistik Komuniti */
+    .result-card {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .community-stat {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Skrin Ringkasan Akhir */
+    .summary-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .summary-card h2 { color: var(--gold); margin-bottom: 8px; }
+    .quote {
+      font-style: italic;
+      color: #cbd5e1;
+      margin: 14px 0 20px;
+      padding: 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Toast Notifikasi Perubahan Meter */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky HUD 3 Meter -->
+  <div class="hud">
+    <div class="hud-header">
+      <span>🌙 30 Hari Menuju Syawal</span>
+      <span>Episod 1 / 30</span>
+    </div>
+    <div class="meters">
+      <div class="meter-item">
+        <div class="meter-label"><span>Sabar</span><span id="val-sabar">50</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-sabar"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="meter-label"><span>Ikhlas</span><span id="val-ikhlas">50</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-ikhlas"></div></div>
+      </div>
+      <div class="meter-item">
+        <div class="meter-label"><span>Ukhuwah</span><span id="val-ukhuwah">50</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="bar-ukhuwah"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kandungan Webtoon Menegak -->
+  <div class="webtoon-container">
+    <div class="ep-banner">
+      <span>HARI 1 RAMADHAN</span>
+      <h1>Sahur Pertama, Ujian Pertama</h1>
+      <p>Skrol ke bawah untuk membaca & buat pilihan anda</p>
+    </div>
+
+    <!-- BABAK 1: SAHUR & PEJABAT -->
+    <div id="scene-1" class="scene active">
+      <div class="panel">
+        <div class="panel-art art-sahur">
+          <div class="art-emoji">⏰🌙</div>
+          <div class="art-caption">Panel 1: Jam 5:15 Pagi — Rumah Amir</div>
+        </div>
+        <div class="panel-dialogue">
+          <div class="speaker">Amir</div>
+          <p>"Allahu! Dah 5:15 pagi! Hampir terlepas sahur pertama..."</p>
+          <br/>
+          <div class="speaker">Hana</div>
+          <p>"Sabar bang, air kosong dengan kurma dah siap atas meja. Sempat lagi ni. Niat tahun ni nak puasa betul-betul kan?"</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-art art-pejabat">
+          <div class="art-emoji">💻😮‍💨</div>
+          <div class="art-caption">Panel 2: Jam 2:00 Petang — Pejabat</div>
+        </div>
+        <div class="panel-dialogue">
+          <p class="narration">Mata mula kuyu. Tiba-tiba Fikri datang ke meja Amir sambil berbisik tentang bos yang cerewet, kemudian meletakkan fail kerjanya yang bertimbun.</p>
+          <br/>
+          <div class="speaker">Fikri</div>
+          <p>"Mir, kau tengok bos kita tadi? Mengarut betul! Eh, alang-alang tu tolong semak fail aku ni boleh? Aku tak sempat lah..."</p>
+        </div>
+      </div>
+
+      <!-- PILIHAN #1 -->
+      <div class="choice-box" id="choice-box-1">
+        <div class="choice-title">⚡ PILIHAN #1: Apa reaksi Amir?</div>
+        <button class="choice-btn" onclick="makeChoice(1, 'A', {sabar: 10, ikhlas: 0, ukhuwah: 5}, 'Amir menarik nafas panjang. Fikri tersengih malu dan berhenti bergosip.', '64% pemain memilih respon tenang ini.')">
+          <strong>A.</strong> "Fikri, puasa ni... jom fokus kerja dulu. Meh sini fail tu aku tengokkan."
+        </button>
+        <button class="choice-btn" onclick="makeChoice(1, 'B', {sabar: -5, ikhlas: 0, ukhuwah: -5}, 'Fikri terdiam dan terus beredar. Amir dapat balik awal, tapi hati rasa serba salah.', '18% pemain memilih untuk bertegas.')">
+          <strong>B.</strong> "Kau ni selalu last minute lah! Buat sendiri, aku pun penat."
+        </button>
+        <button class="choice-btn" onclick="makeChoice(1, 'C', {sabar: 0, ikhlas: -5, ukhuwah: 5}, 'Suasana jadi meriah, tapi lepas 10 minit Amir teringat semula pesanan Hana pagi tadi.', '18% pemain melayan Fikri sekejap.')">
+          <strong>C.</strong> Ikut Fikri membawang 10 minit sambil gelak, kemudian baru tolong.
+        </button>
+        <div class="result-card" id="result-1"></div>
+      </div>
+    </div>
+
+    <!-- BABAK 2: BAZAR RAMADHAN -->
+    <div id="scene-2" class="scene">
+      <div class="panel">
+        <div class="panel-art art-bazar">
+          <div class="art-emoji">🕌🥘</div>
+          <div class="art-caption">Panel 3: Jam 6:15 Petang — Bazar Ramadhan</div>
+        </div>
+        <div class="panel-dialogue">
+          <p class="narration">Amir tiba di bazar dengan bajet RM20. Di depan mata ada murtabak panas dan air balang kegemaran. Tiba-tiba, seorang budak kecil di sebelah terlepas duit RM5nya masuk ke longkang dan mula menangis.</p>
+        </div>
+      </div>
+
+      <!-- PILIHAN #2 -->
+      <div class="choice-box" id="choice-box-2">
+        <div class="choice-title">⚡ PILIHAN #2: Bajet RM20 di tangan</div>
+        <button class="choice-btn" onclick="makeChoice(2, 'A', {sabar: 0, ikhlas: 10, ukhuwah: 5}, 'Budak itu tersenyum lebar dan mengucap terima kasih. Amir pulang dengan juadah ringkas tetapi hati terasa sangat lapang.', '71% pemain menggantikan duit RM5 budak itu.')">
+          <strong>A.</strong> Beri RM5 kepada budak itu dan beli juadah ringkas sahaja untuk diri sendiri.
+        </button>
+        <button class="choice-btn" onclick="makeChoice(2, 'B', {sabar: 0, ikhlas: 5, ukhuwah: 0}, 'Amir dapat murtabak idamannya, dan sempat berkongsi sedikit baki dengan budak tersebut.', '22% pemain berkongsi baki RM2.')">
+          <strong>B.</strong> Beli dulu makanan yang diidamkan, kemudian beri baki RM2 kepada budak itu.
+        </button>
+        <button class="choice-btn" onclick="makeChoice(2, 'C', {sabar: 0, ikhlas: -10, ukhuwah: 0}, 'Amir berjaya beli semua yang dimahukan, namun wajah budak menangis itu terbayang-bayang sepanjang jalan pulang.', '7% pemain teruskan membeli kerana kesuntukan masa.')">
+          <strong>C.</strong> Buat tidak nampak sebab sudah lambat dan takut makanan habis.
+        </button>
+        <div class="result-card" id="result-2"></div>
+      </div>
+    </div>
+
+    <!-- BABAK 3: MAGHRIB & RINGKASAN -->
+    <div id="scene-3" class="scene">
+      <div class="panel">
+        <div class="panel-art art-maghrib">
+          <div class="art-emoji">🌅🤲</div>
+          <div class="art-caption">Panel 4: Azan Maghrib — Berbuka Bersama</div>
+        </div>
+        <div class="panel-dialogue">
+          <div class="speaker">Hana</div>
+          <p>"Alhamdulillah, selesai hari pertama kita. Macam mana hari ni, bang?"</p>
+          <br/>
+          <div class="speaker">Amir</div>
+          <p>"Penat sikit, tapi baru sedar... puasa ni sebenarnya melatih hati, bukan perut semata-mata."</p>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h2>✨ Tamat Episod 1</h2>
+        <p style="font-size: 0.85rem; color: var(--muted);">Rekod Hari 1 anda telah dikemas kini</p>
+        <div class="quote" id="reflection-quote">
+          "Puasa bukan sekadar menahan lapar dan dahaga, tetapi menahan diri daripada kata-kata dan perbuatan yang sia-sia."
+        </div>
+        <button class="btn-primary" onclick="location.reload()">🔄 Main Semula Episod 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Status Awal 3 Meter (Skala 0 - 100)
+    const stats = {
+      sabar: 50,
+      ikhlas: 50,
+      ukhuwah: 50
+    };
+
+    function updateHUD() {
+      ['sabar', 'ikhlas', 'ukhuwah'].forEach(key => {
+        stats[key] = Math.max(0, Math.min(100, stats[key]));
+        document.getElementById(`val-${key}`).textContent = stats[key];
+        document.getElementById(`bar-${key}`).style.width = `${stats[key]}%`;
+      });
+    }
+
+    function showToast(changes) {
+      const parts = [];
+      if (changes.sabar) parts.push(`${changes.sabar > 0 ? '+' : ''}${changes.sabar} Sabar`);
+      if (changes.ikhlas) parts.push(`${changes.ikhlas > 0 ? '+' : ''}${changes.ikhlas} Ikhlas`);
+      if (changes.ukhuwah) parts.push(`${changes.ukhuwah > 0 ? '+' : ''}${changes.ukhuwah} Ukhuwah`);
+
+      const toast = document.getElementById('toast');
+      toast.textContent = parts.join('  •  ');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function makeChoice(step, option, changes, outcomeText, statText) {
+      // 1. Kunci butang pilihan pada langkah ini
+      const box = document.getElementById(`choice-box-${step}`);
+      const buttons = box.querySelectorAll('.choice-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if ((option === 'A' && idx === 0) || (option === 'B' && idx === 1) || (option === 'C' && idx === 2)) {
+          btn.classList.add('selected');
+        }
+      });
+
+      // 2. Kemas kini meter
+      stats.sabar += changes.sabar;
+      stats.ikhlas += changes.ikhlas;
+      stats.ukhuwah += changes.ukhuwah;
+      updateHUD();
+      showToast(changes);
+
+      // 3. Paparkan kesan cerita & statistik komuniti (sedia untuk sambung ke Firebase)
+      const resultEl = document.getElementById(`result-${step}`);
+      resultEl.innerHTML = `
+        <p>${outcomeText}</p>
+        <div class="community-stat">📊 Komuniti: ${statText}</div>
+      `;
+      resultEl.style.display = 'block';
+
+      // 4. Buka babak seterusnya & skrol automatik
+      const nextScene = document.getElementById(`scene-${step + 1}`);
+      if (nextScene) {
+        nextScene.classList.add('active');
+        setTimeout(() => {
+          nextScene.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 700);
+      }
+    }
+
+    // Inisialisasi HUD
+    updateHUD();
+  </script>
+</body>
+</html>
