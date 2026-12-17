@@ -577,6 +577,14 @@
     }
 
     function handleStageTap() {
+
+      // Tambah di bahagian paling atas dalam fungsi handleStageTap():
+      if (pages[currentPage].hasAlarm && dialogIndex === 0 && !alarmInterval) {
+        playAlarmSound();
+        setTimeout(() => {
+        stopAlarmSound();
+        }, 1500);
+      }
       if (isTyping || pageCompleted) return;
 
       const page = pages[currentPage];
@@ -674,6 +682,44 @@
 
     // Mula Muka Surat 1
     updateHUD();
+    let audioCtx = null;
+let alarmInterval = null;
+
+function playAlarmSound() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  stopAlarmSound();
+  document.getElementById('stage').classList.add('shake-alarm');
+  document.getElementById('sfx-alarm').classList.add('active');
+
+  // Bunyi loceng berdering kuat (bip laju berulang)
+  const beep = () => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square'; // Nada tajam seperti jam loceng
+    osc.frequency.setValueAtTime(1100, audioCtx.currentTime);
+    osc.frequency.setValueAtTime(1400, audioCtx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.16);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.16);
+  };
+
+  beep();
+  alarmInterval = setInterval(beep, 220);
+}
+
+function stopAlarmSound() {
+  if (alarmInterval) {
+    clearInterval(alarmInterval);
+    alarmInterval = null;
+  }
+  document.getElementById('stage').classList.remove('shake-alarm');
+  document.getElementById('sfx-alarm').classList.remove('active');
+}
     loadPage(0);
   </script>
 </body>
