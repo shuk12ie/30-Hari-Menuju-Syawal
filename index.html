@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>30 Hari Menuju Syawal - Komik Interaktif</title>
   <style>
-     @font-face {
+    @font-face {
       font-family: 'Uthmani';
       src: url('uthmani.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
-      }
-    
+    }
+
     :root {
       --bg: #0b1120;
       --card: #1e293b;
@@ -35,6 +35,35 @@
       flex-direction: column;
       align-items: center;
       padding: 10px 12px 30px;
+    }
+
+    /* Bar Pilihan Episod */
+    .ep-selector {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ep-tab {
+      flex: 1;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ep-tab.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 #ffffff;
     }
 
     /* HUD 3 Meter */
@@ -96,7 +125,7 @@
     #bar-ikhlas { background: var(--accent); }
     #bar-ukhuwah { background: var(--pink); }
 
-    /* Pentas Komik (1 Muka Surat Penuh) */
+    /* Pentas Komik */
     .comic-stage {
       position: relative;
       width: 100%;
@@ -125,21 +154,21 @@
       to { transform: scale(1.06); }
     }
 
-    /* Gegaran Alarm & Kesan SFX */
-    .shake-alarm { animation: alarmShake 0.15s infinite; }
-    @keyframes alarmShake {
+    /* Gegaran Skrin & Kesan SFX Komik */
+    .shake-effect { animation: comicShake 0.14s infinite; }
+    @keyframes comicShake {
       0% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(-3px, 2px) rotate(-0.6deg); }
-      50% { transform: translate(3px, -2px) rotate(0.6deg); }
-      75% { transform: translate(-2px, -2px) rotate(-0.4deg); }
-      100% { transform: translate(2px, 2px) rotate(0.4deg); }
+      25% { transform: translate(-4px, 2px) rotate(-0.7deg); }
+      50% { transform: translate(4px, -2px) rotate(0.7deg); }
+      75% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+      100% { transform: translate(2px, 2px) rotate(0.5deg); }
     }
 
     .sfx-text {
       position: absolute;
       top: 22%;
-      right: 8%;
-      font-size: 1.8rem;
+      right: 6%;
+      font-size: 1.85rem;
       font-weight: 900;
       color: #ef4444;
       -webkit-text-stroke: 2px #0f172a;
@@ -147,13 +176,13 @@
       transform: rotate(10deg);
       z-index: 25;
       display: none;
-      animation: sfxPop 0.25s infinite alternate;
+      animation: sfxPop 0.22s infinite alternate;
       pointer-events: none;
     }
     .sfx-text.active { display: block; }
     @keyframes sfxPop {
-      from { transform: rotate(10deg) scale(1); }
-      to { transform: rotate(14deg) scale(1.15); }
+      from { transform: rotate(8deg) scale(1); }
+      to { transform: rotate(13deg) scale(1.16); }
     }
 
     /* Lapisan Lighting Dinamik */
@@ -184,6 +213,14 @@
     .light-maghrib {
       background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.28), transparent 70%);
       animation: pulseLight 4.5s ease-in-out infinite alternate;
+    }
+    .light-subuh {
+      background: radial-gradient(circle at 25% 20%, rgba(251, 191, 36, 0.38), rgba(56, 189, 248, 0.18) 55%, transparent 80%);
+      animation: pulseLight 3.5s ease-in-out infinite alternate;
+    }
+    .light-pagi {
+      background: radial-gradient(circle at 80% 15%, rgba(254, 240, 138, 0.38), transparent 65%);
+      animation: pulseLight 4s ease-in-out infinite alternate;
     }
 
     @keyframes pulseLight {
@@ -219,7 +256,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       line-height: 1.35;
-      max-width: 74%;
+      max-width: 75%;
       box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.85);
       opacity: 0;
       transform: scale(0.6) translateY(10px);
@@ -325,7 +362,7 @@
       font-size: 1.75rem;
       line-height: 2.1;
       color: #fef3c7;
-      font-weight: normal; /* Font Uthmani lebih cantik & tajam tanpa bold */
+      font-weight: normal;
       margin-bottom: 12px;
       direction: rtl;
     }
@@ -360,7 +397,6 @@
       transition: transform 0.15s ease;
     }
     .doa-btn:hover { transform: scale(1.03); }
-    .doa-btn:active { transform: scale(0.97); }
 
     @keyframes popOverlay {
       from { opacity: 0; transform: scale(0.9); }
@@ -462,10 +498,16 @@
 </head>
 <body>
 
+  <!-- Menu Pilih Episod -->
+  <div class="ep-selector">
+    <button class="ep-tab active" id="tab-ep1" onclick="switchEpisode(0)">🌙 Hari 1: Sahur Pertama</button>
+    <button class="ep-tab" id="tab-ep2" onclick="switchEpisode(1)">🕌 Hari 2: Selipar Subuh</button>
+  </div>
+
   <!-- HUD 3 Meter -->
   <div class="hud">
     <div class="hud-top">
-      <span>🌙 30 Hari Menuju Syawal</span>
+      <span id="ep-title-hud">🌙 30 Hari Menuju Syawal</span>
       <span id="page-indicator">Muka 1 / 5</span>
     </div>
     <div class="meters">
@@ -489,7 +531,7 @@
     <img id="comic-img" src="panel0.jpg" alt="Panel Komik" class="comic-bg" />
     <div id="lighting" class="lighting-layer light-bilik"></div>
     <div id="scene-badge" class="scene-badge">5:15 PAGI • BILIK TIDUR</div>
-    <div id="sfx-alarm" class="sfx-text">KRINGGG!! ⏰</div>
+    <div id="sfx-box" class="sfx-text">KRINGGG!! ⏰</div>
 
     <!-- Bekas Belon Dialog & Narasi -->
     <div id="bubbles-layer"></div>
@@ -524,122 +566,219 @@
   <script>
     const stats = { sabar: 50, ikhlas: 50, ukhuwah: 50 };
 
-    // Data 5 Muka Surat Episod 1 (Lengkap dengan Alarm & Kad Doa)
-    const pages = [
+    // DATA EPISOD 1 & EPISOD 2
+    const episodes = [
+      // ================= EPISOD 1 =================
       {
-        img: 'panel0.jpg',
-        light: 'light-bilik',
-        badge: '5:15 PAGI • BILIK TIDUR',
-        hasAlarm: true,
-        dialogues: [
-          { speaker: 'Amir', text: 'ALLAHUAKBAR!! Dah pukul 5:15 pagi! Dah lewat nak sahur ni!', style: 'top: 15%; left: 5%;' },
-          { speaker: 'Amir', text: 'Fuh... tenangkan diri dulu, baca doa bangun tidur sebelum keluar bilik.', style: 'bottom: 18%; left: 6%;' }
-        ],
-        doa: {
-          title: '🌅 DOA BANGUN TIDUR',
-          arab: 'اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ',
-          rumi: 'Alhamdulillahillazi ahyana ba’da ma amatana wa ilaihin-nusyur.',
-          maksud: '"Segala puji bagi Allah yang telah menghidupkan kami sesudah mati (tidur) dan kepada-Nya kami dikembalikan."',
-          outcome: 'Alhamdulillah! Amir bingkas bangun dengan tenang menuju ke ruang makan.'
-        },
-        choice: null
-      },
-      {
-        img: 'panel1.jpg',
-        light: 'light-sahur',
-        badge: '5:20 PAGI • SAHUR PERTAMA',
-        dialogues: [
-          { speaker: 'Hana', text: 'Sabar bang, air kosong dengan kurma dah siap atas meja. Sempat lagi ni.', style: 'top: 12%; right: 5%;' },
-          { speaker: 'Amir', text: 'Terima kasih sayang. Jom kita baca niat puasa sama-sama sebelum imsak!', style: 'top: 30%; left: 5%;' }
-        ],
-        doa: {
-          title: '🌙 NIAT PUASA RAMADHAN',
-          arab: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلّٰهِ تَعَالَى',
-          rumi: 'Nawaitu sauma ghadin ‘an ada’i fardhi syahri ramadhana hazihis-sanati lillahi ta’ala.',
-          maksud: '"Sahaja aku berpuasa esok hari bagi menunaikan fardu bulan Ramadhan tahun ini kerana Allah Taala."',
-          outcome: 'Selesai sahur pertama! Alhamdulillah, semangat Ramadhan bermula.'
-        },
-        choice: null
-      },
-      {
-        img: 'panel2.jpg',
-        light: 'light-pejabat',
-        badge: '2:00 PETANG • PEJABAT',
-        dialogues: [
-          { speaker: 'Fikri', text: 'Mir, kau tengok bos kita tadi? Mengarut betul! Eh, tolong semak fail aku ni boleh?', style: 'top: 10%; right: 5%;' },
-          { speaker: 'Amir (Dalam Hati)', text: 'Aduh, mata dah kuyu... baru hari pertama puasa dah kena uji.', style: 'top: 32%; left: 5%;' }
-        ],
-        choice: {
-          title: '⚡ UJIAN #1: APA REAKSI AMIR?',
-          options: [
-            {
-              label: 'A. "Fikri, puasa ni... jom fokus kerja dulu. Meh sini fail tu."',
-              changes: { sabar: 10, ikhlas: 0, ukhuwah: 5 },
-              outcome: 'Fikri tersengih malu dan berhenti bergosip. Suasana kerja jadi tenang!'
-            },
-            {
-              label: 'B. "Kau ni selalu last minute lah! Buat sendiri, aku penat."',
-              changes: { sabar: -5, ikhlas: 0, ukhuwah: -5 },
-              outcome: 'Fikri terdiam dan terus beredar. Amir dapat balik awal, tapi hati rasa serba salah.'
-            },
-            {
-              label: 'C. Ikut Fikri membawang 10 minit dulu, kemudian baru tolong.',
-              changes: { sabar: 0, ikhlas: -5, ukhuwah: 5 },
-              outcome: 'Gelak sakan kejap, tapi lepas tu Amir teringat balik pesanan Hana pagi tadi.'
+        title: '🌙 Hari 1: Sahur Pertama',
+        pages: [
+          {
+            img: 'panel0.jpg',
+            light: 'light-bilik',
+            badge: '5:15 PAGI • BILIK TIDUR',
+            openingSfx: 'alarm',
+            sfxLabel: 'KRINGGG!! ⏰',
+            tapPrompt: '⏰ Tap komik untuk bangun!',
+            dialogues: [
+              { speaker: 'Amir', text: 'ALLAHUAKBAR!! Dah pukul 5:15 pagi! Dah lewat nak sahur ni!', style: 'top: 15%; left: 5%;' },
+              { speaker: 'Amir', text: 'Fuh... tenangkan diri dulu, baca doa bangun tidur sebelum keluar bilik.', style: 'bottom: 18%; left: 6%;' }
+            ],
+            doa: {
+              title: '🌅 DOA BANGUN TIDUR',
+              arab: 'اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ',
+              rumi: 'Alhamdulillahillazi ahyana ba’da ma amatana wa ilaihin-nusyur.',
+              maksud: '"Segala puji bagi Allah yang telah menghidupkan kami sesudah mati (tidur) dan kepada-Nya kami dikembalikan."',
+              outcome: 'Alhamdulillah! Amir bingkas bangun dengan tenang menuju ke ruang makan.'
             }
-          ]
-        }
-      },
-      {
-        img: 'panel3.jpg',
-        light: 'light-bazar',
-        badge: '6:15 PETANG • BAZAR RAMADHAN',
-        dialogues: [
-          { speaker: 'Narasi', text: 'Bajet Amir cuma RM20. Tiba-tiba budak kecil di sebelah terlepas duit RM5 masuk ke longkang dan menangis.', style: 'top: 16%; left: 8%;' }
-        ],
-        choice: {
-          title: '⚡ UJIAN #2: BAJET RM20 DI TANGAN',
-          options: [
-            {
-              label: 'A. Beri RM5 kepada budak itu & beli juadah ringkas saja.',
-              changes: { sabar: 0, ikhlas: 10, ukhuwah: 5 },
-              outcome: 'Budak itu tersenyum lebar! Hati Amir terasa sangat lapang walaupun juadah ringkas.'
-            },
-            {
-              label: 'B. Beli dulu murtabak idaman, beri baki RM2 pada budak itu.',
-              changes: { sabar: 0, ikhlas: 5, ukhuwah: 0 },
-              outcome: 'Amir dapat murtabak panas, dan sempat berkongsi sedikit rezeki dengan budak tersebut.'
-            },
-            {
-              label: 'C. Buat tak nampak sebab dah lambat dan takut makanan habis.',
-              changes: { sabar: 0, ikhlas: -10, ukhuwah: 0 },
-              outcome: 'Semua makanan berjaya dibeli, tapi wajah budak menangis itu terbayang sepanjang jalan.'
+          },
+          {
+            img: 'panel1.jpg',
+            light: 'light-sahur',
+            badge: '5:20 PAGI • SAHUR PERTAMA',
+            dialogues: [
+              { speaker: 'Hana', text: 'Sabar bang, air kosong dengan kurma dah siap atas meja. Sempat lagi ni.', style: 'top: 12%; right: 5%;' },
+              { speaker: 'Amir', text: 'Terima kasih sayang. Jom kita baca niat puasa sama-sama sebelum imsak!', style: 'top: 30%; left: 5%;' }
+            ],
+            doa: {
+              title: '🌙 NIAT PUASA RAMADHAN',
+              arab: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلّٰهِ تَعَالَى',
+              rumi: 'Nawaitu sauma ghadin ‘an ada’i fardhi syahri ramadhana hazihis-sanati lillahi ta’ala.',
+              maksud: '"Sahaja aku berpuasa esok hari bagi menunaikan fardu bulan Ramadhan tahun ini kerana Allah Taala."',
+              outcome: 'Selesai sahur pertama! Alhamdulillah, semangat Ramadhan bermula.'
             }
-          ]
-        }
+          },
+          {
+            img: 'panel2.jpg',
+            light: 'light-pejabat',
+            badge: '2:00 PETANG • PEJABAT',
+            dialogues: [
+              { speaker: 'Fikri', text: 'Mir, kau tengok bos kita tadi? Mengarut betul! Eh, tolong semak fail aku ni boleh?', style: 'top: 10%; right: 5%;' },
+              { speaker: 'Amir (Dalam Hati)', text: 'Aduh, mata dah kuyu... baru hari pertama puasa dah kena uji.', style: 'top: 32%; left: 5%;' }
+            ],
+            choice: {
+              title: '⚡ UJIAN #1: APA REAKSI AMIR?',
+              options: [
+                {
+                  label: 'A. "Fikri, puasa ni... jom fokus kerja dulu. Meh sini fail tu."',
+                  changes: { sabar: 10, ikhlas: 0, ukhuwah: 5 },
+                  outcome: 'Fikri tersengih malu dan berhenti bergosip. Suasana kerja jadi tenang!'
+                },
+                {
+                  label: 'B. "Kau ni selalu last minute lah! Buat sendiri, aku penat."',
+                  changes: { sabar: -5, ikhlas: 0, ukhuwah: -5 },
+                  outcome: 'Fikri terdiam dan terus beredar. Amir dapat balik awal, tapi hati rasa serba salah.'
+                },
+                {
+                  label: 'C. Ikut Fikri membawang 10 minit dulu, kemudian baru tolong.',
+                  changes: { sabar: 0, ikhlas: -5, ukhuwah: 5 },
+                  outcome: 'Gelak sakan kejap, tapi lepas tu Amir teringat balik pesanan Hana pagi tadi.'
+                }
+              ]
+            }
+          },
+          {
+            img: 'panel3.jpg',
+            light: 'light-bazar',
+            badge: '6:15 PETANG • BAZAR RAMADHAN',
+            dialogues: [
+              { speaker: 'Narasi', text: 'Bajet Amir cuma RM20. Tiba-tiba budak kecil di sebelah terlepas duit RM5 masuk ke longkang dan menangis.', style: 'top: 16%; left: 8%;' }
+            ],
+            choice: {
+              title: '⚡ UJIAN #2: BAJET RM20 DI TANGAN',
+              options: [
+                {
+                  label: 'A. Beri RM5 kepada budak itu & beli juadah ringkas saja.',
+                  changes: { sabar: 0, ikhlas: 10, ukhuwah: 5 },
+                  outcome: 'Budak itu tersenyum lebar! Hati Amir terasa sangat lapang walaupun juadah ringkas.'
+                },
+                {
+                  label: 'B. Beli dulu murtabak idaman, beri baki RM2 pada budak itu.',
+                  changes: { sabar: 0, ikhlas: 5, ukhuwah: 0 },
+                  outcome: 'Amir dapat murtabak panas, dan sempat berkongsi sedikit rezeki dengan budak tersebut.'
+                },
+                {
+                  label: 'C. Buat tak nampak sebab dah lambat dan takut makanan habis.',
+                  changes: { sabar: 0, ikhlas: -10, ukhuwah: 0 },
+                  outcome: 'Semua makanan berjaya dibeli, tapi wajah budak menangis itu terbayang sepanjang jalan.'
+                }
+              ]
+            }
+          },
+          {
+            img: 'panel4.jpg',
+            light: 'light-maghrib',
+            badge: '7:20 MALAM • AZAN MAGHRIB',
+            dialogues: [
+              { speaker: 'Hana', text: 'Alhamdulillah, dah masuk waktu Maghrib bang. Macam mana puasa hari pertama?', style: 'top: 14%; right: 5%;' },
+              { speaker: 'Amir', text: 'Baru sedar... puasa ni sebenarnya melatih hati, bukan perut semata-mata. Jom baca doa berbuka.', style: 'top: 32%; left: 5%;' }
+            ],
+            doa: {
+              title: '🌅 DOA BERBUKA PUASA',
+              arab: 'اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ',
+              rumi: 'Allahumma laka sumtu wa bika amantu wa ‘ala rizqika aftartu birahmatika ya arhamar-rahimin.',
+              maksud: '"Ya Allah, kerana-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu wahai Tuhan Yang Maha Pengasih."',
+              outcome: '✨ Tamat Hari 1! Sedia untuk ke Hari 2 Ramadhan.'
+            },
+            isEpEnd: true
+          }
+        ]
       },
+
+      // ================= EPISOD 2 =================
       {
-        img: 'panel4.jpg',
-        light: 'light-maghrib',
-        badge: '7:20 MALAM • AZAN MAGHRIB',
-        dialogues: [
-          { speaker: 'Hana', text: 'Alhamdulillah, dah masuk waktu Maghrib bang. Macam mana puasa hari pertama?', style: 'top: 14%; right: 5%;' },
-          { speaker: 'Amir', text: 'Baru sedar... puasa ni sebenarnya melatih hati, bukan perut semata-mata. Jom baca doa berbuka.', style: 'top: 32%; left: 5%;' }
-        ],
-        doa: {
-          title: '🌅 DOA BERBUKA PUASA',
-          arab: 'اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ',
-          rumi: 'Allahumma laka sumtu wa bika amantu wa ‘ala rizqika aftartu birahmatika ya arhamar-rahimin.',
-          maksud: '"Ya Allah, kerana-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka, dengan rahmat-Mu wahai Tuhan Yang Maha Pengasih."',
-          outcome: '✨ Tamat Hari 1 Ramadhan! Alhamdulillah atas segala nikmat hari ini.'
-        },
-        choice: null,
-        isEnding: true
+        title: '🕌 Hari 2: Misteri Selipar Subuh',
+        pages: [
+          {
+            img: 'ep2-panel0.jpg',
+            light: 'light-subuh',
+            badge: '6:15 PAGI • TANGGA SURAU',
+            openingSfx: 'suspense',
+            sfxLabel: 'HILANG?! 😱',
+            tapPrompt: '😱 Tap komik untuk lihat apa berlaku!',
+            dialogues: [
+              { speaker: 'Amir', text: 'EH?! Mana pergi selipar aku tadi?! Aku letak betul-betul kat tepi tangga ni!', style: 'top: 14%; left: 5%;' },
+              { speaker: 'Amir (Dalam Hati)', text: 'Aduh... tinggal selipar lusuh orang lain je. Macam mana nak balik ni?', style: 'bottom: 22%; left: 6%;' }
+            ],
+            choice: {
+              title: '⚡ UJIAN #1: SELIPAR HILANG DI SURAU!',
+              options: [
+                {
+                  label: 'A. Redha & jalan berkaki ayam saja balik ke rumah.',
+                  changes: { sabar: 10, ikhlas: 10, ukhuwah: 0 },
+                  outcome: 'Amir tarik nafas dan bersangka baik. "Mungkin ada orang tersalah sarung."'
+                },
+                {
+                  label: 'B. "Pinjam" dulu selipar orang sebelah, nanti Zohor pulang balik.',
+                  changes: { sabar: 0, ikhlas: -10, ukhuwah: -5 },
+                  outcome: 'Baru nak sarung, hati Amir rasa tak sedap... takut tuan selipar pula yang susah.'
+                },
+                {
+                  label: 'C. Tunggu sekejap di tangga, mana tahu jemaah lain tersalah pakai.',
+                  changes: { sabar: 5, ikhlas: 5, ukhuwah: 5 },
+                  outcome: 'Amir duduk bertenang di tangga surau sambil berzikir menunggu.'
+                }
+              ]
+            }
+          },
+          {
+            img: 'ep2-panel1.jpg',
+            light: 'light-subuh',
+            badge: '6:20 PAGI • BERSAMA PAK MAT',
+            dialogues: [
+              { speaker: 'Pak Mat', text: 'Hahaha, selipar hilang ya Mir? Nah, pakai dulu selipar simpanan surau ni.', style: 'top: 14%; right: 5%;' },
+              { speaker: 'Amir', text: 'Alhamdulillah, terima kasih banyak Pak Mat! Segan pula saya.', style: 'top: 32%; left: 5%;' },
+              { speaker: 'Pak Mat', text: 'Biasalah ujian kecil di bulan Ramadhan, Mir. Hati yang tenang itu lebih mahal daripada selipar baharu.', style: 'bottom: 18%; right: 5%;' }
+            ]
+          },
+          {
+            img: 'ep2-panel2.jpg',
+            light: 'light-pagi',
+            badge: '8:10 PAGI • TRAFIK JEM',
+            dialogues: [
+              { speaker: 'Amir', text: 'Fuh, dah nak gerak pergi kerja. Jangan lupa baca doa keluar rumah dulu.', style: 'top: 14%; left: 5%;' }
+            ],
+            doa: {
+              title: '🚗 DOA KELUAR RUMAH',
+              arab: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+              rumi: 'Bismillahi tawakkaltu ‘alallah, la haula wa la quwwata illa billah.',
+              maksud: '"Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan melainkan dengan pertolongan Allah."',
+              outcome: 'Tiba-tiba di tengah trafik jem... SEBUAH KERETA POTONG BARISAN DEPAN AMIR!'
+            },
+            choice: {
+              title: '⚡ UJIAN #2: KERETA POTONG QUEUE!',
+              options: [
+                {
+                  label: 'A. Tarik nafas, beri laluan & beristighfar dalam hati.',
+                  changes: { sabar: 10, ikhlas: 5, ukhuwah: 0 },
+                  outcome: 'Astaghfirullah... Amir beri laluan. Pemandu itu angkat tangan tanda minta maaf!'
+                },
+                {
+                  label: 'B. Tekan hon panjang kuat-kuat! (PONNNN!!)',
+                  changes: { sabar: -10, ikhlas: 0, ukhuwah: -5 },
+                  sfx: 'horn',
+                  outcome: 'PONNNN!! Bergema satu jalan! Dada Amir berombak laju... baru teringat sedang berpuasa.'
+                }
+              ]
+            }
+          },
+          {
+            img: 'ep2-panel3.jpg',
+            light: 'light-pagi',
+            badge: '8:45 PAGI • TIBA DI PEJABAT',
+            dialogues: [
+              { speaker: 'Amir', text: 'Alhamdulillah, sampai juga pejabat dengan selamat. Pagi ni saja dah macam-macam ujian!', style: 'top: 16%; left: 5%;' },
+              { speaker: 'Amir', text: 'Betul kata Pak Mat... Ramadhan bukan ubah jadual kita saja, tapi ubah cara kita mengawal hati.', style: 'bottom: 20%; right: 5%;' }
+            ],
+            isEpEnd: true
+          }
+        ]
       }
     ];
 
+    let currentEp = 0;
     let currentPage = 0;
     let dialogIndex = 0;
+    let doaDone = false;
     let isTyping = false;
     let pageCompleted = false;
     let audioCtx = null;
@@ -650,11 +789,14 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playAlarmSound() {
+    // 1. Bunyi Alarm 5:15 Pagi
+    function playAlarmSound(label) {
       initAudio();
-      stopAlarmSound();
-      document.getElementById('stage').classList.add('shake-alarm');
-      document.getElementById('sfx-alarm').classList.add('active');
+      stopAllSfx();
+      document.getElementById('stage').classList.add('shake-effect');
+      const sfxBox = document.getElementById('sfx-box');
+      sfxBox.textContent = label || 'KRINGGG!! ⏰';
+      sfxBox.classList.add('active');
 
       const beep = () => {
         const osc = audioCtx.createOscillator();
@@ -662,7 +804,7 @@
         osc.type = 'square';
         osc.frequency.setValueAtTime(1100, audioCtx.currentTime);
         osc.frequency.setValueAtTime(1400, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.16);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -672,22 +814,68 @@
 
       beep();
       alarmInterval = setInterval(beep, 220);
+      setTimeout(stopAllSfx, 1400);
     }
 
-    function stopAlarmSound() {
-      if (alarmInterval) {
-        clearInterval(alarmInterval);
-        alarmInterval = null;
-      }
-      document.getElementById('stage').classList.remove('shake-alarm');
-      document.getElementById('sfx-alarm').classList.remove('active');
+    // 2. Bunyi Suspens Dramatik (DUN-DUN-DUNNN!!)
+    function playSuspenseSound(label) {
+      initAudio();
+      stopAllSfx();
+      document.getElementById('stage').classList.add('shake-effect');
+      const sfxBox = document.getElementById('sfx-box');
+      sfxBox.textContent = label || 'HILANG?! 😱';
+      sfxBox.classList.add('active');
+
+      const notes = [196, 185, 130.8]; // G3, F#3, C3 (Nada Suspens)
+      const times = [0, 0.28, 0.56];
+      const durs  = [0.22, 0.22, 0.85];
+
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + times[i]);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + times[i]);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + times[i] + durs[i]);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + times[i]);
+        osc.stop(audioCtx.currentTime + times[i] + durs[i]);
+      });
+
+      setTimeout(stopAllSfx, 1400);
     }
 
-    // Bunyi Chime Lembut Bila Selesai Baca Doa
+    // 3. Bunyi Hon Kereta Kuat (PONNNN!!)
+    function playHornSound() {
+      initAudio();
+      stopAllSfx();
+      document.getElementById('stage').classList.add('shake-effect');
+      const sfxBox = document.getElementById('sfx-box');
+      sfxBox.textContent = 'PONNNN!! 🚗💨';
+      sfxBox.classList.add('active');
+
+      // Hon kereta sebenar guna 2 frekuensi serentak (400Hz & 500Hz)
+      [400, 500].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.9);
+      });
+
+      setTimeout(stopAllSfx, 950);
+    }
+
+    // 4. Bunyi Chime Lembut Bila Selesai Baca Doa
     function playDoaChime() {
       initAudio();
-      const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 (Harmoni Tenang)
-      notes.forEach((freq, idx) => {
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
@@ -699,6 +887,15 @@
         osc.start(audioCtx.currentTime + idx * 0.12);
         osc.stop(audioCtx.currentTime + idx * 0.12 + 0.6);
       });
+    }
+
+    function stopAllSfx() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+      document.getElementById('stage').classList.remove('shake-effect');
+      document.getElementById('sfx-box').classList.remove('active');
     }
 
     function updateHUD() {
@@ -720,13 +917,25 @@
       setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
+    function switchEpisode(epIndex) {
+      currentEp = epIndex;
+      document.querySelectorAll('.ep-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === epIndex);
+      });
+      document.getElementById('ep-title-hud').textContent = episodes[epIndex].title;
+      loadPage(0);
+    }
+
     function loadPage(index) {
-      stopAlarmSound();
+      stopAllSfx();
       currentPage = index;
       dialogIndex = 0;
+      doaDone = false;
       pageCompleted = false;
 
+      const pages = episodes[currentEp].pages;
       const page = pages[index];
+
       document.getElementById('page-indicator').textContent = `Muka ${index + 1} / ${pages.length}`;
       document.getElementById('comic-img').src = page.img;
       document.getElementById('lighting').className = `lighting-layer ${page.light}`;
@@ -740,18 +949,18 @@
       document.getElementById('choice-overlay').classList.remove('active');
       document.getElementById('doa-overlay').classList.remove('active');
       document.getElementById('next-btn').classList.remove('show');
-      document.getElementById('tap-status').textContent = page.hasAlarm ? '⏰ Tap komik untuk bangun!' : '👆 Tap komik untuk dialog';
+      document.getElementById('tap-status').textContent = page.tapPrompt || '👆 Tap komik untuk dialog';
     }
 
     function handleStageTap() {
       if (isTyping || pageCompleted) return;
 
-      const page = pages[currentPage];
+      const page = episodes[currentEp].pages[currentPage];
 
-      // Mainkan bunyi alarm pada tap pertama Muka 1
-      if (page.hasAlarm && dialogIndex === 0 && !alarmInterval) {
-        playAlarmSound();
-        setTimeout(() => stopAlarmSound(), 1400);
+      // Mainkan kesan bunyi pembukaan pada tap pertama
+      if (dialogIndex === 0 && page.openingSfx) {
+        if (page.openingSfx === 'alarm') playAlarmSound(page.sfxLabel);
+        if (page.openingSfx === 'suspense') playSuspenseSound(page.sfxLabel);
       }
 
       if (dialogIndex < page.dialogues.length) {
@@ -776,7 +985,7 @@
             dialogIndex++;
 
             if (dialogIndex === page.dialogues.length) {
-              if (page.doa) {
+              if (page.doa && !doaDone) {
                 document.getElementById('tap-status').textContent = '🤲 Tap lagi untuk buka Kad Doa!';
               } else if (page.choice) {
                 document.getElementById('tap-status').textContent = '⚡ Tap lagi untuk buat pilihan!';
@@ -786,7 +995,7 @@
             }
           }
         }, 24);
-      } else if (page.doa) {
+      } else if (page.doa && !doaDone) {
         showDoa(page.doa);
       } else if (page.choice) {
         showChoices(page.choice);
@@ -803,17 +1012,24 @@
 
     function completeDoa() {
       document.getElementById('doa-overlay').classList.remove('active');
+      doaDone = true;
       playDoaChime();
 
       stats.ikhlas += 5;
       updateHUD();
       showToast({ ikhlas: 5 });
 
+      const page = episodes[currentEp].pages[currentPage];
       const narBox = document.getElementById('narration-box');
-      narBox.textContent = `🤲 ${pages[currentPage].doa.outcome}`;
+      narBox.textContent = `🤲 ${page.doa.outcome}`;
       narBox.classList.add('show');
 
-      finishPage();
+      // Jika muka surat ini ada Pilihan selepas Doa (seperti Trafik Jem)
+      if (page.choice) {
+        document.getElementById('tap-status').textContent = '⚡ Tap lagi untuk buat pilihan!';
+      } else {
+        finishPage();
+      }
     }
 
     function showChoices(choiceData) {
@@ -835,6 +1051,8 @@
     function selectOption(opt) {
       document.getElementById('choice-overlay').classList.remove('active');
 
+      if (opt.sfx === 'horn') playHornSound();
+
       stats.sabar += opt.changes.sabar;
       stats.ikhlas += opt.changes.ikhlas;
       stats.ukhuwah += opt.changes.ukhuwah;
@@ -850,10 +1068,17 @@
 
     function finishPage() {
       pageCompleted = true;
+      const pages = episodes[currentEp].pages;
       const nextBtn = document.getElementById('next-btn');
-      if (pages[currentPage].isEnding) {
-        document.getElementById('tap-status').textContent = '✨ Tamat Episod 1!';
-        nextBtn.textContent = '🔄 Main Semula Episod 1';
+
+      if (pages[currentPage].isEpEnd) {
+        if (currentEp + 1 < episodes.length) {
+          document.getElementById('tap-status').textContent = '✨ Tamat Hari 1!';
+          nextBtn.textContent = 'Teruskan ke Hari 2 ➡️';
+        } else {
+          document.getElementById('tap-status').textContent = '✨ Tamat Hari 2!';
+          nextBtn.textContent = '🔄 Main Semula Hari 2';
+        }
       } else {
         document.getElementById('tap-status').textContent = '✅ Selesai muka surat ini';
         nextBtn.textContent = 'Muka Surat Seterusnya ➡️';
@@ -862,15 +1087,18 @@
     }
 
     function nextPage() {
+      const pages = episodes[currentEp].pages;
       if (currentPage + 1 < pages.length) {
         loadPage(currentPage + 1);
+      } else if (currentEp + 1 < episodes.length) {
+        switchEpisode(currentEp + 1);
       } else {
-        location.reload();
+        loadPage(0);
       }
     }
 
     updateHUD();
-    loadPage(0);
+    switchEpisode(0);
   </script>
 </body>
 </html>
